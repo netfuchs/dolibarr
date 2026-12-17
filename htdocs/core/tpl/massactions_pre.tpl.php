@@ -289,8 +289,8 @@ if ($massaction == 'presend') {
 			$liste['contact'] = $fcontact->getFullName($langs)." &lt;".$fcontact->email."&gt;";
 		} elseif ($objecttmp->element == 'partnership' && getDolGlobalString('PARTNERSHIP_IS_MANAGED_FOR') == 'member') {
 			$fadherent = new Adherent($db);
-			// @var Partnership $objecttmp
-			// @phan-var-force Partnership $objecttmp
+			// fk_member is declared into the Partnership class
+			// @phan-suppress-next-line PhanUndeclaredProperty
 			$fadherent->fetch($objecttmp->fk_member);
 			$liste['member'] = $fadherent->getFullName($langs)." &lt;".$fadherent->email."&gt;";
 		} else {
